@@ -3,6 +3,17 @@ node_modules
 out
 .env
 .env.local
+.env.*
+!.env.example
+!.env.*.example
+*.tsbuildinfo
+*.p8
+*.p12
+*.mobileprovision
+/android/.gradle/
+/android/local.properties
+/android/app/src/main/assets/public/
+/scripts/tekfa-icon.jpg
 *.log
 .DS_Store
 
