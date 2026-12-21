@@ -180,7 +180,7 @@ export async function saveAllAdminDataOffline(data: {
 }
 
 export async function savePostsOffline(posts: Post[]) {
-  await localDB.transaction('rw', localDB.posts, async () => {
+  await localDB.transaction('rw', localDB.posts, localDB.metadata, async () => {
     await localDB.posts.clear();
     await localDB.posts.bulkPut(posts);
     await localDB.metadata.put({

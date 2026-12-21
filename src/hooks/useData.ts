@@ -1018,8 +1018,9 @@ export function usePosts() {
       throw new Error(json.error || 'فشل تحميل المنشورات');
     }
 
-    const posts = (json.data || []) as Post[];
-    await savePostsOffline(posts);
+    if (!Array.isArray(json.data)) throw new Error('تعذر قراءة قائمة المنشورات');
+    const posts = json.data as Post[];
+    await savePostsOffline(posts).catch(() => console.warn('تعذر حفظ نسخة المنشورات على الجهاز'));
     return posts;
   }, []);
 
@@ -1039,7 +1040,7 @@ export function usePosts() {
         .order('order_index', { ascending: true })
         .order('created_at', { ascending: false });
       if (!error && data) {
-        await savePostsOffline(data as Post[]);
+        await savePostsOffline(data as Post[]).catch(() => console.warn('تعذر حفظ نسخة المنشورات على الجهاز'));
         return data as Post[];
       }
     }

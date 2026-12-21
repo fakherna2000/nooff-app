@@ -43,18 +43,28 @@ export default function AdminPostsPage() {
   const { getAllPosts, createPost, updatePost, deletePost } = usePosts();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Post | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState('');
+  useEffect(() => {
+    if (!imageFile) { setPreview(''); return; }
+    const url = URL.createObjectURL(imageFile);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [imageFile]);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
       const data = await getAllPosts();
       setPosts(data);
+      setLoadFailed(false);
     } catch {
-      toast.error('فشل تحميل المنشورات');
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -83,6 +93,7 @@ export default function AdminPostsPage() {
   };
 
   const closeForm = () => {
+    setImageFile(null);
     setShowForm(false);
     setEditing(null);
     setForm(emptyForm);
@@ -96,11 +107,24 @@ export default function AdminPostsPage() {
     }
     setSaving(true);
     try {
+      let imageUrl = form.image_url || null;
+      if (imageFile) {
+        const data = new FormData();
+        data.append('file', imageFile);
+        data.append('field', 'posts');
+        const res = await fetch('/api/admin/settings/upload-image', { method: 'POST', body: data })
+          .catch(() => { throw new Error('تعذر الاتصال لرفع الصورة. تحقق من الإنترنت وحاول مجدداً.'); });
+        const result = await res.json().catch(() => null);
+        if (!res.ok || !result?.data?.publicUrl) throw new Error(result?.error || 'تعذر رفع الصورة. حاول مجدداً.');
+        imageUrl = String(result.data.publicUrl);
+        setForm(f => ({ ...f, image_url: String(result.data.publicUrl) }));
+        setImageFile(null);
+      }
       if (editing) {
         await updatePost(editing.id, {
           title: form.title.trim(),
           body: form.body.trim() || null,
-          image_url: form.image_url.trim() || null,
+          image_url: imageUrl,
           type: form.type,
           is_published: form.is_published,
         });
@@ -109,7 +133,7 @@ export default function AdminPostsPage() {
         await createPost({
           title: form.title.trim(),
           body: form.body.trim() || null,
-          image_url: form.image_url.trim() || null,
+          image_url: imageUrl,
           type: form.type,
           is_published: form.is_published,
           order_index: 0,
@@ -183,7 +207,13 @@ export default function AdminPostsPage() {
         </button>
       </div>
 
-      {posts.length === 0 ? (
+      {loadFailed && (
+        <div className="card text-center" role="alert">
+          <p>تعذّر تحديث قائمة المنشورات. تحقق من اتصالك وحاول مجدداً.</p>
+          <button className="btn-secondary mt-3" onClick={() => { setLoading(true); void refresh(); }}>إعادة المحاولة</button>
+        </div>
+      )}
+      {posts.length === 0 && !loadFailed ? (
         <div className="card text-center py-16">
           <Megaphone className="w-14 h-14 text-gray-300 mx-auto mb-4" />
           <p className="text-gray-700 font-medium text-lg">لا توجد منشورات بعد</p>
@@ -305,7 +335,7 @@ export default function AdminPostsPage() {
       )}
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40" onClick={closeForm}>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40" onClick={() => { if (!saving) closeForm(); }}>
           <div
             className="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
@@ -314,7 +344,7 @@ export default function AdminPostsPage() {
               <h3 className="font-bold text-gray-900 text-lg">
                 {editing ? 'تعديل المنشور' : 'منشور جديد'}
               </h3>
-              <button onClick={closeForm} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500">
+              <button disabled={saving} onClick={closeForm} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -366,32 +396,37 @@ export default function AdminPostsPage() {
               </div>
 
               <div>
-                <label className="label">رابط الصورة</label>
-                <div className="flex gap-2">
-                  <input
-                    className="input"
-                    dir="ltr"
-                    value={form.image_url}
-                    onChange={(e) => setForm((f) => ({ ...f, image_url: e.target.value }))}
-                    placeholder="https://..."
-                  />
-                </div>
-                {form.image_url && (
+                <span className="label">صورة المنشور (اختياري)</span>
+                <label className="btn-secondary cursor-pointer relative focus-within:ring-2">
+                  <ImageIcon className="w-4 h-4" />
+                  {imageFile || form.image_url ? 'استبدال الصورة' : 'اختيار صورة من الجهاز'}
+                  <input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving}
+                    className="absolute inset-0 w-full opacity-0 cursor-pointer"
+                    onChange={e => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (!file) return;
+                      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+                        toast.error('اختر صورة بصيغة JPG أو PNG أو WebP'); return;
+                      }
+                      if (!file.size || file.size > 4 * 1024 * 1024) {
+                        toast.error('اختر صورة غير فارغة بحجم لا يتجاوز ٤ ميغابايت'); return;
+                      }
+                      setImageFile(file);
+                    }} />
+                </label>
+                {(imageFile || form.image_url) && <button type="button" disabled={saving} className="btn-secondary mx-2"
+                  onClick={() => { setImageFile(null); setForm(f => ({ ...f, image_url: '' })); }}>إزالة الصورة</button>}
+                {(preview || form.image_url) && (
                   <div className="mt-3 rounded-xl overflow-hidden border border-gray-200 h-40">
                     <img
-                      src={form.image_url}
+                      src={preview || form.image_url}
                       alt="معاينة"
                       className="w-full h-full object-cover"
-                      onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')}
                     />
                   </div>
                 )}
-                {!form.image_url && (
-                  <p className="text-xs text-gray-400 mt-2 flex items-center gap-1">
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    اتركه فارغًا لمنشور نصي فقط
-                  </p>
-                )}
+                <p className="text-xs text-gray-500 mt-2">JPG أو PNG أو WebP، حتى ٤ ميغابايت. يمكنك نشر النص بدون صورة.</p>
               </div>
 
               <div className="flex items-center justify-between p-4 rounded-xl bg-gray-50">
@@ -419,7 +454,7 @@ export default function AdminPostsPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:justify-end pt-2">
-                <button type="button" onClick={closeForm} className="btn-secondary">
+                <button type="button" disabled={saving} onClick={closeForm} className="btn-secondary">
                   إلغاء
                 </button>
                 <button type="submit" disabled={saving} className="btn-primary min-w-[140px]">
