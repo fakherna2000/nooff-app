@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
+import { parsePartnerPhone } from '@/lib/partner-phone';
 
 async function checkAdmin() {
   const supabase = createClient();
@@ -37,6 +38,11 @@ export async function PUT(request: Request, { params }: { params: { id: string }
   if (body.image_url !== undefined) updates.image_url = body.image_url || null;
   if (body.cta_label !== undefined) updates.cta_label = body.cta_label || null;
   if (body.target_url !== undefined) updates.target_url = body.target_url || null;
+  if (body.phone !== undefined) {
+    const phone = parsePartnerPhone(body.phone);
+    if (phone === false) return NextResponse.json({ error: 'رقم الهاتف غير صالح' }, { status: 400 });
+    updates.phone = phone;
+  }
   if (body.is_active !== undefined) updates.is_active = !!body.is_active;
   if (body.sort_order !== undefined) updates.sort_order = Math.trunc(Number(body.sort_order)) || 0;
   if (body.category !== undefined) {

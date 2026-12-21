@@ -174,6 +174,7 @@ export const UI_TEXT_GROUPS: UiTextGroup[] = [
       { key: 'partners.empty', label: 'رسالة لا توجد إعلانات', default: 'لا توجد إعلانات شركاء حالياً' },
       { key: 'partners.open', label: 'زر فتح الإعلان', default: 'فتح الإعلان' },
       { key: 'partners.cta_fallback', label: 'زر افتراضي للرابط', default: 'عرض التفاصيل' },
+      { key: 'partners.call', label: 'زر الاتصال بالشريك', default: 'اتصال' },
       { key: 'partners.badge.restaurant', label: 'وسم المطعم', default: 'مطعم' },
       { key: 'partners.badge.pharmacy', label: 'وسم الصيدلية', default: 'صيدلية' },
       { key: 'partners.badge.lab', label: 'وسم المختبر', default: 'مختبر' },

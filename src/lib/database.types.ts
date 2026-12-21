@@ -371,6 +371,7 @@ export interface Database {
           image_url: string | null;
           cta_label: string | null;
           target_url: string | null;
+          phone: string | null;
           is_active: boolean;
           sort_order: number;
           created_at: string;
@@ -384,6 +385,7 @@ export interface Database {
           image_url?: string | null;
           cta_label?: string | null;
           target_url?: string | null;
+          phone?: string | null;
           is_active?: boolean;
           sort_order?: number;
           created_at?: string;
@@ -397,6 +399,7 @@ export interface Database {
           image_url?: string | null;
           cta_label?: string | null;
           target_url?: string | null;
+          phone?: string | null;
           is_active?: boolean;
           sort_order?: number;
           created_at?: string;

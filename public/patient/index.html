@@ -290,7 +290,7 @@ linear-gradient(135deg,#d8c0a7,#855f43);background-size:cover;background-positio
 .partner-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#f6ecdf;color:var(--brand-2);font-size:11px;font-weight:900;margin-bottom:10px}
 .partner-title{font-size:18px;font-weight:900;color:var(--text);line-height:1.4}
 .partner-desc{font-size:13px;color:var(--text-2);margin-top:6px;line-height:1.8}
-.partner-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.partner-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 .partner-order{font-size:11px;color:var(--text-3);font-weight:800}
 .partner-link{min-width:110px;text-decoration:none}
 
@@ -1394,6 +1394,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     'partners.empty': 'No partner ads at the moment',
     'partners.open': 'Open ad',
     'partners.cta_fallback': 'View details',
+    'partners.call': 'Call',
     'partners.badge.restaurant': 'Restaurant',
     'partners.badge.pharmacy': 'Pharmacy',
     'partners.badge.lab': 'Lab',
@@ -2268,6 +2269,12 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
           '<a class="btn primary partner-link" href="' + escapeHtml(partner.target_url) + '" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(partner.cta_label || T('partners.cta_fallback', 'عرض التفاصيل')) +
           '</a>';
+      }
+
+      var phone = partner.phone;
+      if (typeof phone === 'string' && /^\+?\d{3,15}$/.test(phone)) {
+        cta += '<a class="btn ghost partner-link" href="tel:' + phone + '">' +
+          escapeHtml(T('partners.call', 'اتصال')) + ' <bdi dir="ltr">' + phone + '</bdi></a>';
       }
 
       html += '<article class="partner-card">' +

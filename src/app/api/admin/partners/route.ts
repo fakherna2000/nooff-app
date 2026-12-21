@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
+import { parsePartnerPhone } from '@/lib/partner-phone';
 
 async function checkAdmin() {
   const supabase = createClient();
@@ -45,6 +46,8 @@ export async function POST(request: Request) {
   const body = await request.json();
   const title = String(body.title || '').trim();
   const category = CATEGORIES.includes(body.category) ? body.category : 'other';
+  const phone = parsePartnerPhone(body.phone);
+  if (phone === false) return NextResponse.json({ error: 'رقم الهاتف غير صالح' }, { status: 400 });
 
   if (!title) {
     return NextResponse.json({ error: 'اسم الإعلان مطلوب' }, { status: 400 });
@@ -60,6 +63,7 @@ export async function POST(request: Request) {
       image_url: body.image_url || null,
       cta_label: body.cta_label || null,
       target_url: body.target_url || null,
+      phone,
       is_active: body.is_active !== false,
       sort_order: Number.isFinite(Number(body.sort_order)) ? Math.trunc(Number(body.sort_order)) : 0,
     })

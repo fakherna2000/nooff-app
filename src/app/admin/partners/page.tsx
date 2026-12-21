@@ -31,6 +31,7 @@ const emptyForm = {
   image_url: '',
   cta_label: '',
   target_url: '',
+  phone: '',
   is_active: true,
   sort_order: 0,
 };
@@ -81,6 +82,7 @@ export default function AdminPartnersPage() {
       image_url: partner.image_url || '',
       cta_label: partner.cta_label || '',
       target_url: partner.target_url || '',
+      phone: partner.phone || '',
       is_active: partner.is_active,
       sort_order: partner.sort_order,
     });
@@ -135,6 +137,7 @@ export default function AdminPartnersPage() {
         image_url: form.image_url.trim() || null,
         cta_label: form.cta_label.trim() || null,
         target_url: form.target_url.trim() || null,
+        phone: form.phone.trim() || null,
         is_active: form.is_active,
         sort_order: Number(form.sort_order) || 0,
       };
@@ -287,6 +290,7 @@ export default function AdminPartnersPage() {
                   <div className="flex flex-wrap gap-2 text-xs text-gray-500 mb-4">
                     {partner.cta_label && <span className="badge bg-gray-100 text-gray-600">زر: {partner.cta_label}</span>}
                     {partner.target_url && <span className="badge bg-gray-100 text-gray-600" dir="ltr">{partner.target_url}</span>}
+                    {partner.phone && <span className="badge bg-gray-100 text-gray-600">الهاتف: <bdi dir="ltr">{partner.phone}</bdi></span>}
                   </div>
 
                   <div className="flex flex-wrap gap-2">
@@ -402,6 +406,13 @@ export default function AdminPartnersPage() {
                     placeholder="https://..."
                   />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="partner-phone" className="label">رقم الهاتف (اختياري)</label>
+                <input id="partner-phone" type="tel" dir="ltr" className="input"
+                  value={form.phone} maxLength={64} placeholder="+963 9XX XXX XXX"
+                  onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} />
               </div>
 
               <div>
