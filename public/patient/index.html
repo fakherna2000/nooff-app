@@ -14,10 +14,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;700;800;900&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--brand:#a37f60;--brand-2:#6f5138;--brand-3:#dcc7ae;--cream:#f8f1e8;--cream-2:#efe4d7;--paper:#fffbf7;--sand:#e8d9c6;--line:#e9ddcf;--text:#3c2b1d;--text-2:#7b6857;--text-3:#b8a38f;--white:#fff;--shadow:0 22px 50px rgba(92,63,38,.12);--shadow-soft:0 10px 24px rgba(92,63,38,.08);--radius:28px;--radius-2:22px;--radius-3:18px;--green:#16a34a;--rose:#be123c;--amber:#b98129}
+:root{--brand:#a37f60;--brand-2:#6f5138;--brand-3:#dcc7ae;--cream:#f8f1e8;--cream-2:#efe4d7;--paper:#fffbf7;--sand:#e8d9c6;--line:#e9ddcf;--text:#3c2b1d;--text-2:#7b6857;--text-3:#b8a38f;--white:#fff;--shadow:0 22px 50px rgba(92,63,38,.12);--shadow-soft:0 10px 24px rgba(92,63,38,.08);--radius:28px;--radius-2:22px;--radius-3:18px;--green:#16a34a;--rose:#be123c;--amber:#b98129;--app-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans",sans-serif}
 html,body{min-height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans",sans-serif;background:
+body{font-family:var(--app-font-family);background:
 radial-gradient(circle at top right,rgba(185,157,128,.28),transparent 24%),
 radial-gradient(circle at 18% 18%,rgba(255,255,255,.82),transparent 18%),
 radial-gradient(circle at bottom left,rgba(170,139,107,.14),transparent 18%),
@@ -319,6 +320,18 @@ linear-gradient(145deg,rgba(255,255,255,.9),rgba(241,228,214,.95));text-align:ce
 .menu-item .left{display:flex;align-items:center;gap:12px}
 .menu-item .ico{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#f5ebdf,#ead8c3);display:flex;align-items:center;justify-content:center;color:var(--brand-2);font-weight:900;font-size:15px;flex:0 0 30px}
 .menu-item .txt{font-size:14px;font-weight:800}
+.prefs-grid{display:grid;gap:14px}
+.prefs-card{padding:18px}
+.prefs-title{font-size:16px;font-weight:900;color:var(--text);margin-bottom:10px}
+.prefs-note{font-size:12.5px;color:var(--text-3);margin-top:10px;line-height:1.7}
+.prefs-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prefs-options.lang{grid-template-columns:repeat(2,1fr)}
+.prefs-option{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.72);padding:14px 10px;border-radius:18px;cursor:pointer;color:var(--text);font-family:inherit;font-size:13px;font-weight:900;transition:transform .08s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.prefs-option.active{background:linear-gradient(135deg,#f4e7d7,#ead7c2);border-color:rgba(163,127,96,.45);color:var(--brand-2);box-shadow:var(--shadow-soft)}
+.prefs-preview{margin-top:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9)}
+.prefs-preview strong{display:block;font-size:16px;margin-bottom:6px}
+body.lang-en .section-title,body.lang-en .service-details-head,body.lang-en .quick-card,body.lang-en .menu-item,body.lang-en .service-item,body.lang-en .card,body.lang-en .prefs-card{text-align:left}
+body.lang-en .profile-info-card .info-row{direction:ltr}
 .profile-hidden-wallet{display:none}
 .profile-footer-actions{display:none}
 
@@ -538,6 +551,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
         <input type="password" id="loginPassword" placeholder="••••••••" data-noof-text-placeholder="login.password_placeholder" autocomplete="current-password" />
       </div>
       <button class="login-btn" id="loginBtn" data-noof-text="login.button">تسجيل الدخول</button>
+      <a class="login-restore-link" id="forgotPassword" href="/reset-password" data-noof-text="login.forgot">نسيت كلمة المرور؟</a>
       <div class="login-hint" data-noof-text="login.hint">للدخول، استخدم البريد الإلكتروني وكلمة المرور التي زودك بها المركز</div>
     </div>
   </div>
@@ -994,7 +1008,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       <div class="service-detail-full" id="serviceDetailFull"></div>
 
       <div class="service-detail-actions">
-        <button class="btn primary w-full" type="button" id="serviceDetailBookBtn">احجز موعد لهذه الخدمة</button>
+        <button class="btn primary w-full" type="button" id="serviceDetailBookBtn" data-noof-text="services.book_now">احجز موعد لهذه الخدمة</button>
       </div>
     </div>
   </section>
@@ -1056,6 +1070,42 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
         <button class="btn primary" data-action="logout">
           <span data-noof-text="profile.footer.logout">🚪 تسجيل الخروج</span>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== إعدادات التطبيق ================== -->
+  <section class="page" data-page="app-settings">
+    <div class="section-title" style="margin-top:22px">
+      <div>
+        <span data-noof-text="appsettings.title">إعدادات التطبيق</span>
+        <small data-noof-text="appsettings.subtitle">غيّر اللغة ونوع الخط كما يناسبك</small>
+      </div>
+      <button class="btn ghost" type="button" data-nav="profile" style="padding:9px 14px;font-size:12px" data-noof-text="appsettings.back">رجوع</button>
+    </div>
+
+    <div class="prefs-grid">
+      <div class="card prefs-card">
+        <div class="prefs-title" data-noof-text="appsettings.lang_title">اللغة</div>
+        <div class="prefs-options lang">
+          <button class="prefs-option" type="button" data-set-lang="ar" data-noof-text="appsettings.lang.ar">العربية</button>
+          <button class="prefs-option" type="button" data-set-lang="en" data-noof-text="appsettings.lang.en">English</button>
+        </div>
+        <div class="prefs-note" data-noof-text="appsettings.lang_note">يمكنك التبديل بين العربية والإنجليزية في أي وقت.</div>
+      </div>
+
+      <div class="card prefs-card">
+        <div class="prefs-title" data-noof-text="appsettings.font_title">نوع الخط</div>
+        <div class="prefs-options">
+          <button class="prefs-option" type="button" data-set-font="system" data-noof-text="appsettings.font.system">الافتراضي</button>
+          <button class="prefs-option" type="button" data-set-font="cairo" data-noof-text="appsettings.font.cairo">Cairo</button>
+          <button class="prefs-option" type="button" data-set-font="tajawal" data-noof-text="appsettings.font.tajawal">Tajawal</button>
+        </div>
+        <div class="prefs-note" data-noof-text="appsettings.font_note">يتم حفظ اختيارك على هذا الجهاز تلقائياً.</div>
+        <div class="prefs-preview">
+          <strong data-noof-text="appsettings.preview_title">معاينة الخط</strong>
+          <div data-noof-text="appsettings.preview_text">ابتسامة أجمل، وتجربة أوضح، وتصفح أسهل داخل التطبيق.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1260,6 +1310,190 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
   var VAPID_PUBLIC_KEY = 'BFH6lBQNJ8BlDiwY0sLe6RLmLUksMawvRg1I9605C5hnLpSHjFe4wEU0GBx_v7t35omdXWv0lnUrtfoQS3WC400';
   var API_BASE_URL = 'https://noof-app.vercel.app';
   var STORAGE_KEY = 'noof_patient_session';
+  var APP_PREFS_KEY = 'noof_patient_prefs';
+  var FONT_STACKS = {
+    system: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans",sans-serif',
+    cairo: '"Cairo","Segoe UI",Tahoma,Arial,sans-serif',
+    tajawal: '"Tajawal","Segoe UI",Tahoma,Arial,sans-serif'
+  };
+  var EN_UI_TEXTS = {
+    'login.subtitle': 'Patient Portal',
+    'login.email_label': 'Email',
+    'login.forgot': 'Forgot your password?',
+    'login.email_placeholder': 'patient@email.com',
+    'login.password_label': 'Password',
+    'login.password_placeholder': '••••••••',
+    'login.button': 'Sign in',
+    'login.loading': 'Signing in...',
+    'login.hint': 'Use the email and password provided by the clinic.',
+    'login.error_empty': 'Please enter your email and password',
+    'header.welcome': 'Welcome',
+    'header.clinic_prefix': 'to our clinic',
+    'header.tagline': 'We are here to care for your smile and beauty',
+    'header.note': 'A cleaner and clearer experience for services, bookings, and offers in one place.',
+    'header.book_now': 'Book now',
+    'header.logout': 'Logout',
+    'header.logout_title': 'Logout',
+    'header.brand_sub': 'Dental & Aesthetic',
+    'home.services.title': 'Our Services',
+    'home.services.subtitle': 'Choose the service that suits you',
+    'home.quick.dental_title': 'Dental Care',
+    'home.quick.dental_desc': 'A healthier, brighter smile',
+    'home.quick.beauty_title': 'Our Partners',
+    'home.quick.beauty_desc': 'Offers and ads from our selected partners',
+    'home.shortcut.book': 'Book',
+    'home.shortcut.offers': 'Offers',
+    'home.shortcut.loyalty': 'My Rewards',
+    'home.shortcut.contact': 'Contact Us',
+    'home.notif.title': 'Appointment Notifications',
+    'home.notif.button': 'Enable notifications',
+    'home.featured.title': 'Featured Services',
+    'home.featured.subtitle': 'Most requested at the clinic',
+    'home.featured.item1_title': 'Teeth Whitening',
+    'home.featured.item1_desc': 'A brighter smile with natural shine.',
+    'home.featured.item2_title': 'Skin Care',
+    'home.featured.item2_desc': 'Soft and glowing beauty solutions.',
+    'home.featured.item3_title': 'Fillers & Botox',
+    'home.featured.item3_desc': 'Balanced results with subtle touches.',
+    'home.doctors.title': 'Meet Our Doctors',
+    'home.doctors.subtitle': 'Trusted expertise with a human touch',
+    'home.appt.title': 'Your Next Appointment',
+    'home.appt.chip': 'Upcoming',
+    'home.appt.confirm': 'Confirm attendance',
+    'home.appt.empty_title': 'No upcoming appointments',
+    'home.appt.empty_desc': 'You can request a new appointment using the booking button.',
+    'home.metric.upcoming': 'Upcoming appointments',
+    'home.metric.current_aligner': 'Current aligner',
+    'home.metric.progress': 'Plan progress',
+    'home.metric.upcoming_general': 'Upcoming appointments',
+    'home.metric.visits_done': 'Completed visits',
+    'home.journey.title': 'Treatment Journey',
+    'home.journey.subtitle': 'Current plan stages',
+    'home.nextstep.title': 'Your Next Step',
+    'home.nextstep.subtitle': 'Recommended follow-up',
+    'home.nextstep.desc': 'Wear the current aligner for 7 days from its start date.',
+    'home.diagnosis.title': 'Doctor Diagnosis',
+    'home.diagnosis.subtitle': 'Current case summary',
+    'home.diagnosis.note': 'To discuss the diagnosis with the doctor, please book an appointment or contact the clinic.',
+    'appointments.title': 'My Appointments',
+    'appointments.subtitle': 'Track your upcoming and past appointments',
+    'appointments.filter.upcoming': 'Upcoming',
+    'appointments.filter.past': 'Past',
+    'appointments.add': '+ Book a new appointment',
+    'appointments.empty': 'No appointments in this filter right now',
+    'posts.title': 'Offers & Featured Services',
+    'posts.banner.kicker': 'Special Offer',
+    'posts.banner.title': 'Special offer on teeth whitening',
+    'posts.banner.desc': 'A brighter smile with a calmer and more elegant look',
+    'posts.banner.button': 'Book now',
+    'posts.empty': 'No offers yet',
+    'posts.empty_list': 'No offers available',
+    'partners.title': 'Our Partners',
+    'partners.subtitle': 'Ads and offers from restaurants, pharmacies, and clinic partners',
+    'partners.back': 'Back',
+    'partners.empty': 'No partner ads at the moment',
+    'partners.open': 'Open ad',
+    'partners.cta_fallback': 'View details',
+    'partners.badge.restaurant': 'Restaurant',
+    'partners.badge.pharmacy': 'Pharmacy',
+    'partners.badge.lab': 'Lab',
+    'partners.badge.store': 'Store',
+    'partners.badge.other': 'Partner',
+    'treatment.title': 'Dental Services',
+    'treatment.subtitle': 'For a healthier and more beautiful smile',
+    'treatment.plan.title': 'Clear Aligner Plan',
+    'treatment.plan.subtitle': 'Current progress',
+    'treatment.stages.title': 'Stages & Aligners',
+    'treatment.stages.subtitle': 'Plan timeline',
+    'treatment.diagnosis.title': 'Doctor Diagnosis',
+    'treatment.diagnosis.subtitle': 'Current case details',
+    'treatment.diagnosis.note': 'To discuss the diagnosis with the doctor, please book an appointment or contact the clinic.',
+    'services.no_details': 'No additional details are available for this service yet.',
+    'services.book_now': 'Book this service',
+    'profile.info.fullname': 'Full name:',
+    'profile.info.dob': 'Date of birth:',
+    'profile.info.gender': 'Gender:',
+    'profile.info.phone': 'Phone:',
+    'profile.info.email': 'Email:',
+    'profile.info.address': 'Address:',
+    'profile.info.medical': 'Medical conditions & medications:',
+    'profile.info.allergies': 'Known allergies:',
+    'profile.menu.details': 'My personal info',
+    'profile.menu.history': 'Appointment history',
+    'profile.menu.offers': 'Offers & discounts',
+    'profile.menu.contact': 'Contact us',
+    'profile.menu.settings': 'Settings',
+    'profile.menu.loyalty': 'Points wallet & rewards',
+    'profile.menu.scan': 'Scan - earn points',
+    'profile.footer.call': 'Call the clinic',
+    'profile.footer.logout': 'Logout',
+    'rewards.title': 'My Rewards',
+    'rewards.subtitle': 'Your wallet, rewards, and clinic QR scan',
+    'loyalty.balance_label': 'Your current balance',
+    'loyalty.unit': 'points',
+    'loyalty.foot_rate': '2 points for each confirmed appointment',
+    'loyalty.rewards.title': 'Available Rewards',
+    'loyalty.rewards.subtitle': 'Redeem your points',
+    'loyalty.rewards_empty': 'No rewards available right now',
+    'loyalty.history.title': 'Points History',
+    'loyalty.history.subtitle': 'Latest activity',
+    'loyalty.loading': 'Loading rewards...',
+    'loyalty.empty': 'No activity yet',
+    'loyalty.redeem': 'Redeem',
+    'loyalty.insufficient': 'Not enough points',
+    'scan.title': 'Scan',
+    'scan.subtitle': 'Scan the clinic QR code and get 2 points once every 48 hours',
+    'scan.reward_badge': 'One scan every 48 hours = 2 points',
+    'scan.placeholder': 'Tap "Start Scan" and point the camera at the QR code in the clinic',
+    'scan.hint': 'Point the camera at the clinic QR code',
+    'scan.start': 'Start scan',
+    'scan.stop': 'Stop scan',
+    'scan.starting': 'Starting camera...',
+    'scan.checking': 'QR detected, verifying...',
+    'nav.home': 'Home',
+    'nav.appointments': 'Bookings',
+    'nav.posts': 'Offers',
+    'nav.profile': 'Profile',
+    'nav.rewards': 'Rewards',
+    'booking.title': 'New appointment request',
+    'booking.reschedule_title': 'Reschedule appointment',
+    'booking.step1': 'Service',
+    'booking.step2': 'Doctor',
+    'booking.step3': 'Date',
+    'booking.step4': 'Time',
+    'booking.service_type_label': 'Choose service type',
+    'booking.category.dental': 'Dental',
+    'booking.category.beauty': 'Beauty',
+    'booking.service_label': 'Choose service',
+    'booking.doctor_label': 'Choose doctor',
+    'booking.doctor_any': 'Any available doctor',
+    'booking.doctor_any_desc': 'The clinic will assign the most suitable doctor',
+    'booking.day_label': 'Choose day',
+    'booking.time_label': 'Choose time',
+    'booking.notes_label': 'Additional notes',
+    'booking.notes_placeholder': 'Add any important note for the doctor or the team...',
+    'booking.cancel': 'Cancel',
+    'booking.prev': 'Back',
+    'booking.next': 'Next',
+    'booking.continue': 'Continue',
+    'booking.sending': 'Sending...',
+    'booking.submit': 'Send request',
+    'booking.slot_taken': 'This time slot is already booked with the doctor. Please choose another time.',
+    'appsettings.title': 'App Settings',
+    'appsettings.subtitle': 'Change the language and font the way you like',
+    'appsettings.back': 'Back',
+    'appsettings.lang_title': 'Language',
+    'appsettings.lang.ar': 'Arabic',
+    'appsettings.lang.en': 'English',
+    'appsettings.lang_note': 'You can switch between Arabic and English at any time.',
+    'appsettings.font_title': 'Font',
+    'appsettings.font.system': 'Default',
+    'appsettings.font.cairo': 'Cairo',
+    'appsettings.font.tajawal': 'Tajawal',
+    'appsettings.font_note': 'Your choice is saved automatically on this device.',
+    'appsettings.preview_title': 'Font Preview',
+    'appsettings.preview_text': 'A better smile, a clearer experience, and easier browsing inside the app.'
+  };
 
   var PATIENT = null;
   var PLANS = [];
@@ -1400,12 +1634,103 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     tryInit();
   }
 
-  var TYPE_LABELS = {
-    offer: 'عرض خاص',
-    ad: 'إعلان',
-    tip: 'نصيحة',
-    general: 'منشور'
-  };
+  var MONTHS_AR = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+  var DAYS_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var APP_PREFS = loadStoredAppPreferences();
+
+  function loadStoredAppPreferences() {
+    try {
+      var raw = localStorage.getItem(APP_PREFS_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function getConfiguredDefaultLanguage() {
+    var texts = getUiTexts();
+    var lang = String(texts['app.default_language'] || '').toLowerCase();
+    return lang === 'en' ? 'en' : 'ar';
+  }
+
+  function getConfiguredDefaultFont() {
+    var texts = getUiTexts();
+    var font = String(texts['app.font_family'] || '').toLowerCase();
+    return FONT_STACKS[font] ? font : 'system';
+  }
+
+  function getCurrentLanguage() {
+    var lang = APP_PREFS.language || getConfiguredDefaultLanguage();
+    return lang === 'en' ? 'en' : 'ar';
+  }
+
+  function getCurrentFont() {
+    var font = APP_PREFS.font || getConfiguredDefaultFont();
+    return FONT_STACKS[font] ? font : 'system';
+  }
+
+  function isEnglishUI() {
+    return getCurrentLanguage() === 'en';
+  }
+
+  function UX(ar, en) {
+    return isEnglishUI() ? en : ar;
+  }
+
+  function saveAppPreferences() {
+    try {
+      localStorage.setItem(APP_PREFS_KEY, JSON.stringify(APP_PREFS));
+    } catch (e) {}
+  }
+
+  function applyAppPreferences() {
+    var lang = getCurrentLanguage();
+    var font = getCurrentFont();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.body.classList.toggle('lang-en', lang === 'en');
+    document.body.classList.toggle('lang-ar', lang !== 'en');
+    document.body.style.setProperty('--app-font-family', FONT_STACKS[font] || FONT_STACKS.system);
+    updatePrefsButtons();
+  }
+
+  function setAppLanguage(lang) {
+    APP_PREFS.language = lang === 'en' ? 'en' : 'ar';
+    saveAppPreferences();
+    applyAppPreferences();
+    applyClinicSettings();
+    renderAppointmentsList();
+    renderPostsCarousel();
+    renderPostsList();
+    renderLoyalty();
+    renderTreatmentPlan();
+  }
+
+  function setAppFont(font) {
+    APP_PREFS.font = FONT_STACKS[font] ? font : 'system';
+    saveAppPreferences();
+    applyAppPreferences();
+  }
+
+  function updatePrefsButtons() {
+    document.querySelectorAll('[data-set-lang]').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-set-lang') === getCurrentLanguage());
+    });
+    document.querySelectorAll('[data-set-font]').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-set-font') === getCurrentFont());
+    });
+  }
+
+  function postTypeLabel(type) {
+    if (type === 'ad') return UX('إعلان', 'Ad');
+    if (type === 'tip') return UX('نصيحة', 'Tip');
+    if (type === 'general') return UX('منشور', 'Post');
+    return UX('عرض خاص', 'Special Offer');
+  }
 
   function partnerCategoryLabel(category) {
     if (category === 'restaurant') return T('partners.badge.restaurant', 'مطعم');
@@ -1415,32 +1740,33 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     return T('partners.badge.other', 'شريك');
   }
 
-  var MONTHS_AR = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
-  var DAYS_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-
   function formatDate(iso) {
     if (!iso) return '';
     var d = new Date(iso);
-    return DAYS_AR[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_AR[d.getMonth()];
+    var months = isEnglishUI() ? MONTHS_EN : MONTHS_AR;
+    var days = isEnglishUI() ? DAYS_EN : DAYS_AR;
+    return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
   }
   function formatDateFull(iso) {
     if (!iso) return '';
     var d = new Date(iso);
-    return d.getDate() + ' ' + MONTHS_AR[d.getMonth()] + ' ' + d.getFullYear();
+    var months = isEnglishUI() ? MONTHS_EN : MONTHS_AR;
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
   }
   function formatTime(t) {
     if (!t) return '';
     var parts = t.split(':');
     var h = parseInt(parts[0], 10);
     var m = parts[1];
-    var ampm = h >= 12 ? 'مساءً' : 'صباحاً';
+    var ampm = h >= 12 ? UX('مساءً', 'PM') : UX('صباحاً', 'AM');
     h = h % 12; if (h === 0) h = 12;
     return h + ':' + m + ' ' + ampm;
   }
   function dayMonth(iso) {
     if (!iso) return {dm:'00', mn:'--'};
     var d = new Date(iso);
-    return { dm: String(d.getDate()).padStart(2,'0'), mn: MONTHS_AR[d.getMonth()] };
+    var months = isEnglishUI() ? MONTHS_EN : MONTHS_AR;
+    return { dm: String(d.getDate()).padStart(2,'0'), mn: months[d.getMonth()] };
   }
 
   function getMobileImages() {
@@ -1458,26 +1784,32 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
 
   function T(key, fallback) {
     var texts = getUiTexts();
-    var value = texts[key];
-    if (typeof value === 'string' && value.trim() !== '') return value;
+    if (isEnglishUI()) {
+      var enCustomValue = texts['en.' + key];
+      if (typeof enCustomValue === 'string' && enCustomValue.trim() !== '') return enCustomValue;
+      var enValue = EN_UI_TEXTS[key];
+      if (typeof enValue === 'string' && enValue.trim() !== '') return enValue;
+    } else {
+      var value = texts[key];
+      if (typeof value === 'string' && value.trim() !== '') return value;
+    }
     return fallback != null ? fallback : '';
   }
 
   function applyUiTexts() {
-    var texts = getUiTexts();
-
     document.querySelectorAll('[data-noof-text]').forEach(function(el) {
-      var value = texts[el.getAttribute('data-noof-text')];
+      var key = el.getAttribute('data-noof-text');
+      var value = T(key, el.getAttribute('data-noof-default') || el.textContent || '');
       if (typeof value === 'string' && value.trim() !== '') el.textContent = value;
     });
 
     document.querySelectorAll('[data-noof-text-placeholder]').forEach(function(el) {
-      var value = texts[el.getAttribute('data-noof-text-placeholder')];
+      var value = T(el.getAttribute('data-noof-text-placeholder'), el.getAttribute('placeholder') || '');
       if (typeof value === 'string' && value.trim() !== '') el.setAttribute('placeholder', value);
     });
 
     document.querySelectorAll('[data-noof-text-title]').forEach(function(el) {
-      var value = texts[el.getAttribute('data-noof-text-title')];
+      var value = T(el.getAttribute('data-noof-text-title'), el.getAttribute('title') || '');
       if (typeof value === 'string' && value.trim() !== '') {
         el.setAttribute('title', value);
         el.setAttribute('aria-label', value);
@@ -1573,6 +1905,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     var clinicName = APP_SETTINGS.clinic_name || 'مركز نوف لطب الأسنان';
     var logoUrl = APP_SETTINGS.logo_url || '';
     var images = getMobileImages();
+    applyAppPreferences();
 
     document.title = clinicName + ' | ' + T('login.subtitle', 'البوابة الإلكترونية للمرضى');
 
@@ -1817,6 +2150,11 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
   function openServiceDetails(id) {
     var service = SERVICES.find(function(s) { return s.id === id; });
     if (!service) return;
+    var serviceTitle = String(service.title || '').replace(/\s+/g, ' ').trim();
+    if (serviceTitle.indexOf('شركاؤنا') !== -1 || serviceTitle.indexOf('شركائنا') !== -1) {
+      switchTab('partners');
+      return;
+    }
 
     document.getElementById('serviceDetailTitle').textContent = service.title;
     document.getElementById('serviceDetailCategory').textContent = service.category === 'beauty' ? 'التجميل' : 'طب الأسنان';
@@ -2198,7 +2536,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, password: password })
     }).then(function(r) {
-      if (!r.ok) throw new Error('بيانات الدخول غير صحيحة');
+      if (!r.ok) throw new Error(UX('بيانات الدخول غير صحيحة', 'Invalid login credentials'));
       return r.json();
     });
   }
@@ -2211,7 +2549,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     return sbFetch('/rest/v1/patients?user_id=eq.' + userId + '&select=*', {
       headers: { 'Authorization': 'Bearer ' + token }
     }).then(function(rows) {
-      if (!rows || rows.length === 0) throw new Error('لم يتم العثور على بيانات المريض');
+      if (!rows || rows.length === 0) throw new Error(UX('لم يتم العثور على بيانات المريض', 'Patient data was not found'));
       var p = rows[0];
       p._token = token;
       p._userId = userId;
@@ -2456,23 +2794,23 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
 
     if (!supported) {
       if (isIOSDevice() && iosVersion() && iosVersion() < 16.4) {
-        text = 'إشعارات الآيفون تحتاج iOS 16.4 أو أحدث — جهازك حالياً ' + iosVersion();
+        text = UX('إشعارات الآيفون تحتاج iOS 16.4 أو أحدث — جهازك حالياً ' + iosVersion(), 'iPhone notifications require iOS 16.4 or later. Your device is currently ' + iosVersion());
       } else if (isIOSDevice()) {
-        text = 'افتح الرابط من تطبيق Safari نفسه (مش من واتساب أو انستغرام)، ثم أضفه إلى الشاشة الرئيسية';
+        text = UX('افتح الرابط من تطبيق Safari نفسه (مش من واتساب أو انستغرام)، ثم أضفه إلى الشاشة الرئيسية', 'Open the link in Safari itself, then add it to the Home Screen.');
       } else {
-        text = 'متصفحك لا يدعم الإشعارات — جرّب Safari على الآيفون أو Chrome على الأندرويد';
+        text = UX('متصفحك لا يدعم الإشعارات — جرّب Safari على الآيفون أو Chrome على الأندرويد', 'Your browser does not support notifications. Try Safari on iPhone or Chrome on Android.');
       }
     } else if (perm === 'granted') {
-      text = 'الإشعارات مفعّلة ✓ سيصلك تأكيد موعدك أول بأول';
+      text = UX('الإشعارات مفعّلة ✓ سيصلك تأكيد موعدك أول بأول', 'Notifications are enabled ✓ You will receive appointment confirmations instantly.');
     } else if (perm === 'denied') {
       text = isIOSDevice()
-        ? 'الإشعارات محظورة. افتح: الإعدادات ← الإشعارات ← مركز نوف ← اسمح'
-        : 'الإشعارات محظورة من إعدادات المتصفح، فعّلها ثم أعد المحاولة';
+        ? UX('الإشعارات محظورة. افتح: الإعدادات ← الإشعارات ← مركز نوف ← اسمح', 'Notifications are blocked. Open: Settings → Notifications → Noof Center → Allow.')
+        : UX('الإشعارات محظورة من إعدادات المتصفح، فعّلها ثم أعد المحاولة', 'Notifications are blocked in browser settings. Enable them and try again.');
     } else if (isIOSDevice() && !isStandaloneApp()) {
-      text = 'على الآيفون: ١) أضف التطبيق إلى الشاشة الرئيسية ٢) افتحه من الأيقونة (مش من Safari) ٣) ارجع لهنا واضغط الزر';
+      text = UX('على الآيفون: ١) أضف التطبيق إلى الشاشة الرئيسية ٢) افتحه من الأيقونة (مش من Safari) ٣) ارجع لهنا واضغط الزر', 'On iPhone: 1) Add the app to your Home Screen 2) Open it from the icon 3) Come back here and tap the button.');
       showBtn = true;
     } else {
-      text = 'فعّل الإشعارات ليصلك تأكيد موعدك فوراً';
+      text = UX('فعّل الإشعارات ليصلك تأكيد موعدك فوراً', 'Enable notifications to receive appointment confirmations instantly.');
       showBtn = true;
     }
 
@@ -2505,7 +2843,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     if (info.showBtn) {
       btn.style.display = '';
       btn.disabled = false;
-      btn.textContent = 'تفعيل الإشعارات';
+      btn.textContent = T('home.notif.button', 'تفعيل الإشعارات');
     } else {
       btn.style.display = 'none';
     }
@@ -2527,18 +2865,18 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     var statusEl = document.getElementById('notifStatus');
 
     if (!pushSupported()) {
-      showToast('هذا الجهاز لا يدعم الإشعارات');
+      showToast(UX('هذا الجهاز لا يدعم الإشعارات', 'This device does not support notifications'));
       return;
     }
 
     if (isIOSDevice() && !isStandaloneApp()) {
-      showToast('أضف التطبيق للشاشة الرئيسية أولاً ثم افتحه من الأيقونة');
+      showToast(UX('أضف التطبيق للشاشة الرئيسية أولاً ثم افتحه من الأيقونة', 'Add the app to the Home Screen first, then open it from the icon'));
       return;
     }
 
     if (btn) {
       btn.disabled = true;
-      btn.textContent = 'جاري التفعيل...';
+      btn.textContent = UX('جاري التفعيل...', 'Enabling...');
     }
 
     Notification.requestPermission().then(function(perm) {
@@ -2547,21 +2885,21 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     }).then(function(registration) {
       return subscribeToPush(registration);
     }).then(function() {
-      showToast('🎉 تم تفعيل الإشعارات بنجاح');
+      showToast(UX('🎉 تم تفعيل الإشعارات بنجاح', '🎉 Notifications enabled successfully'));
       updateNotifUI();
     }).catch(function() {
       if (statusEl && Notification.permission === 'denied') {
         statusEl.textContent = isIOSDevice()
-          ? 'الإشعارات محظورة. من: الإعدادات ← الإشعارات ← مركز نوف ← اسمح'
-          : 'الإشعارات محظورة من إعدادات المتصفح';
+          ? UX('الإشعارات محظورة. من: الإعدادات ← الإشعارات ← مركز نوف ← اسمح', 'Notifications are blocked. Open: Settings → Notifications → Noof Center → Allow.')
+          : UX('الإشعارات محظورة من إعدادات المتصفح', 'Notifications are blocked in browser settings');
       } else if (Notification.permission !== 'granted') {
-        showToast('تعذّر تفعيل الإشعارات، حاول مرة أخرى');
+        showToast(UX('تعذّر تفعيل الإشعارات، حاول مرة أخرى', 'Could not enable notifications. Please try again.'));
       }
       updateNotifUI();
     }).finally(function() {
       if (btn) {
         btn.disabled = false;
-        btn.textContent = 'تفعيل الإشعارات';
+        btn.textContent = T('home.notif.button', 'تفعيل الإشعارات');
       }
       updateNotifUI();
     });
@@ -2630,7 +2968,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     document.getElementById('loginScreen').classList.remove('hidden');
     if (loginFormEl) loginFormEl.style.display = 'none';
     if (loginRestoreEl) loginRestoreEl.classList.add('show');
-    if (loginRestoreTextEl) loginRestoreTextEl.textContent = message || 'جارٍ استعادة جلستك...';
+    if (loginRestoreTextEl) loginRestoreTextEl.textContent = message || UX('جارٍ استعادة جلستك...', 'Restoring your session...');
     if (retrySessionBtn) retrySessionBtn.style.display = showRetry ? 'block' : 'none';
     if (switchAccountBtn) switchAccountBtn.style.display = showRetry ? 'inline-block' : 'none';
   }
@@ -2680,8 +3018,8 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
 
     var d1 = document.getElementById('home-diagnosis-text');
     var d2 = document.getElementById('treatment-diagnosis-text');
-    if (d1) d1.textContent = PATIENT.diagnosis || 'لا يوجد تشخيص بعد';
-    if (d2) d2.textContent = PATIENT.diagnosis || 'لا يوجد تشخيص بعد';
+    if (d1) d1.textContent = PATIENT.diagnosis || UX('لا يوجد تشخيص بعد', 'No diagnosis yet');
+    if (d2) d2.textContent = PATIENT.diagnosis || UX('لا يوجد تشخيص بعد', 'No diagnosis yet');
 
     renderNextAppointment();
     renderAppointmentsList();
@@ -2708,7 +3046,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     var sub = document.querySelector('.appt-sub');
     if (next) {
       if (big) big.textContent = formatDate(next.appointment_date);
-      if (sub) sub.textContent = 'الساعة ' + formatTime(next.appointment_time) + ' — ' + (next.type || 'فحص');
+      if (sub) sub.textContent = UX('الساعة ', 'At ') + formatTime(next.appointment_time) + ' — ' + (next.type || UX('فحص', 'Checkup'));
     } else {
       if (big) big.textContent = T('home.appt.empty_title', 'لا يوجد مواعيد قادمة');
       if (sub) sub.textContent = T('home.appt.empty_desc', 'يمكنك طلب موعد جديد من زر "طلب موعد جديد"');
@@ -2760,26 +3098,26 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     var html = '';
     rows.forEach(function(a) {
       var dm = dayMonth(a.appointment_date);
-      var statusClass = 'coming', statusLabel = 'مؤكد';
-      var rightLabel = 'قادم';
+      var statusClass = 'coming', statusLabel = UX('مؤكد', 'Confirmed');
+      var rightLabel = UX('قادم', 'Upcoming');
       var d = new Date(a.appointment_date); d.setHours(0,0,0,0);
-      if (a.status === 'completed') { statusClass = 'done'; statusLabel = 'انتهى'; rightLabel = 'تم'; }
-      else if (a.status === 'cancelled') { statusClass = 'cancel'; statusLabel = 'ملغي'; rightLabel = 'ملغي'; }
-      else if (a.status === 'requested') { statusClass = 'blue'; statusLabel = 'قيد التأكيد'; rightLabel = 'مطلوب'; }
-      else if (d < now) { statusClass = 'done'; statusLabel = 'منتهي'; rightLabel = 'تم'; }
+      if (a.status === 'completed') { statusClass = 'done'; statusLabel = UX('انتهى', 'Completed'); rightLabel = UX('تم', 'Done'); }
+      else if (a.status === 'cancelled') { statusClass = 'cancel'; statusLabel = UX('ملغي', 'Cancelled'); rightLabel = UX('ملغي', 'Cancelled'); }
+      else if (a.status === 'requested') { statusClass = 'blue'; statusLabel = UX('قيد التأكيد', 'Pending confirmation'); rightLabel = UX('مطلوب', 'Requested'); }
+      else if (d < now) { statusClass = 'done'; statusLabel = UX('منتهي', 'Finished'); rightLabel = UX('تم', 'Done'); }
       var icon = (a.type || '').indexOf('بشرة') !== -1 || (a.type || '').indexOf('بوتكس') !== -1 || (a.type || '').indexOf('فيلر') !== -1 ? '✨' : '🦷';
       var badgeClass = statusClass === 'blue' ? 'requested' : statusClass;
       var docName = doctorNameById(a.doctor_id);
-      var doctorLine = docName ? escapeHtml(docName) : (a.notes && a.notes.indexOf('إعادة جدولة') !== -1 ? 'طلب إعادة جدولة' : 'موعد لدى المركز');
+      var doctorLine = docName ? escapeHtml(docName) : (a.notes && a.notes.indexOf('إعادة جدولة') !== -1 ? UX('طلب إعادة جدولة', 'Reschedule request') : UX('موعد لدى المركز', 'Appointment at the clinic'));
       html += '<div class="appt-card-modern">' +
         '<div class="appt-card-top">' +
           '<div>' +
             '<div class="appt-card-date">' + formatDate(a.appointment_date) + '</div>' +
-            '<div class="appt-card-time">الساعة ' + formatTime(a.appointment_time) + '</div>' +
+            '<div class="appt-card-time">' + UX('الساعة ', 'At ') + formatTime(a.appointment_time) + '</div>' +
           '</div>' +
           '<div class="appt-card-icon">' + icon + '</div>' +
         '</div>' +
-        '<div class="appt-card-service">' + (a.type || 'فحص') + '</div>' +
+        '<div class="appt-card-service">' + (a.type || UX('فحص', 'Checkup')) + '</div>' +
         '<div class="appt-card-doctor">' + doctorLine + '</div>' +
         '<div class="appt-card-badge ' + badgeClass + '">' + statusLabel + '</div>' +
       '</div>';
@@ -2799,7 +3137,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     var pct = Math.round((completed / total) * 100);
 
     var chips = document.querySelectorAll('[data-ortho-only] .chip.blue');
-    chips.forEach(function(c){ c.textContent = 'المرحلة ' + (completed) + ' من ' + total; });
+    chips.forEach(function(c){ c.textContent = UX('المرحلة ', 'Stage ') + completed + UX(' من ', ' of ') + total; });
     var pctEls = document.querySelectorAll('[data-ortho-only] [style*="font-weight:800;font-size:14px"]');
     pctEls.forEach(function(e){ e.textContent = pct + '%'; });
     var fills = document.querySelectorAll('[data-ortho-only] .bar-fill');
@@ -2810,14 +3148,14 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       parent.innerHTML = '';
       stages.forEach(function(s) {
         var statusCls = s.status === 'completed' ? 'done' : (s.status === 'in_progress' ? 'coming' : 'blue');
-        var statusLbl = s.status === 'completed' ? 'مكتمل' : (s.status === 'in_progress' ? 'حالي' : 'قادم');
+        var statusLbl = s.status === 'completed' ? UX('مكتمل', 'Completed') : (s.status === 'in_progress' ? UX('حالي', 'Current') : UX('قادم', 'Upcoming'));
         var bg = s.status === 'completed' ? 'background:#ecfdf5;color:#047857' : (s.status === 'in_progress' ? '' : 'background:#f7ede0;color:#7a5738');
         var dm = s.completed_at ? dayMonth(s.completed_at) : dayMonth(plan.start_date || new Date().toISOString());
         parent.innerHTML += '<div class="list-item">' +
           '<div class="list-date" style="' + bg + '"><div class="dm">' + dm.dm + '</div><div class="mn">' + dm.mn + '</div></div>' +
           '<div class="list-body">' +
             '<div class="t">' + s.name + '</div>' +
-            '<div class="d">' + (s.description || 'مرحلة ضمن خطة العلاج الحالية') + '</div>' +
+            '<div class="d">' + (s.description || UX('مرحلة ضمن خطة العلاج الحالية', 'A stage within the current treatment plan')) + '</div>' +
           '</div>' +
           '<div class="list-right"><div class="list-status ' + statusCls + '">' + statusLbl + '</div></div>' +
         '</div>';
@@ -2846,7 +3184,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       ? '<button class="offers-hero-btn" type="button" data-post-nav="partners">' + T('partners.open', 'فتح الإعلان') + '</button>'
       : '<button class="offers-hero-btn" type="button" data-action="new-appt">' + T('posts.banner.button', 'احجز الآن') + '</button>';
     hero.innerHTML =
-      '<span class="offers-kicker">' + (TYPE_LABELS[featured.type] || 'عرض خاص') + '</span>' +
+      '<span class="offers-kicker">' + postTypeLabel(featured.type) + '</span>' +
       '<div class="offers-hero-title">' + featured.title + '</div>' +
       '<div class="offers-hero-desc">' + featured.body + '</div>' +
       actionBtn;
@@ -2860,10 +3198,10 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       return;
     }
     function extractDiscount(post) {
-      if (post.type === 'ad') return 'شريك';
+      if (post.type === 'ad') return UX('شريك', 'Partner');
       var text = (post.title || '') + ' ' + (post.body || '');
       var match = text.match(/(\d+)\s*%/);
-      return match ? match[1] + '%' : 'عرض';
+      return match ? match[1] + '%' : UX('عرض', 'Offer');
     }
     var html = '';
     POSTS.forEach(function(p) {
@@ -2872,7 +3210,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
         '<div class="m-body">' +
           '<div class="m-title">' + p.title + '</div>' +
           '<div class="m-desc">' + p.body + '</div>' +
-          '<div class="m-discount">' + extractDiscount(p) + '<small>' + (p.type === 'ad' ? 'إعلان' : 'خصم') + '</small></div>' +
+          '<div class="m-discount">' + extractDiscount(p) + '<small>' + (p.type === 'ad' ? UX('إعلان', 'Ad') : UX('خصم', 'Discount')) + '</small></div>' +
         '</div>' +
         '<img class="thumb" src="' + p.image + '" alt="" loading="lazy" />' +
       '</div>';
@@ -2881,6 +3219,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
   }
 
   function formatWeekDayShort(dateObj) {
+    if (isEnglishUI()) return DAYS_EN[dateObj.getDay()].slice(0, 3);
     return DAYS_AR[dateObj.getDay()].replace('ال', '').slice(0, 5);
   }
 
@@ -3047,18 +3386,18 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       if (!btn || btn.disabled) return;
       var rewardId = btn.dataset.redeem;
       btn.disabled = true;
-      btn.textContent = 'جاري الاستبدال...';
+      btn.textContent = UX('جاري الاستبدال...', 'Redeeming...');
       redeemReward(rewardId).then(function(){
-        showToast('🎉 تم استبدال المكافأة بنجاح!');
+        showToast(UX('🎉 تم استبدال المكافأة بنجاح!', '🎉 Reward redeemed successfully!'));
         return loadLoyalty();
       }).catch(function(err){
         var msg = String((err && err.message) || '');
         if (msg.indexOf('INSUFFICIENT_POINTS') !== -1) {
-          showToast('⚠️ نقاطك غير كافية لاستبدال هذه المكافأة');
+          showToast(UX('⚠️ نقاطك غير كافية لاستبدال هذه المكافأة', '⚠️ You do not have enough points for this reward'));
         } else if (msg.indexOf('REWARD_NOT_FOUND') !== -1) {
-          showToast('⚠️ هذه المكافأة لم تعد متاحة');
+          showToast(UX('⚠️ هذه المكافأة لم تعد متاحة', '⚠️ This reward is no longer available'));
         } else {
-          showToast('❌ فشل استبدال المكافأة، حاول مرة أخرى');
+          showToast(UX('❌ فشل استبدال المكافأة، حاول مرة أخرى', '❌ Reward redemption failed. Please try again.'));
         }
         renderLoyalty();
       });
@@ -3069,12 +3408,24 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     var btn = e.target.closest('[data-action]');
     if (!btn) return;
     var a = btn.dataset.action;
-    if (a === 'confirm') showToast('✅ تم تأكيد حضورك لموعدك القادم!');
+    if (a === 'confirm') showToast(UX('✅ تم تأكيد حضورك لموعدك القادم!', '✅ Your attendance for the next appointment has been confirmed!'));
     else if (a === 'reschedule') openApptModal(true);
     else if (a === 'new-appt') openApptModal();
     else if (a === 'call-clinic') window.open('https://wa.me/963938190364', '_blank');
-    else if (a === 'settings') showToast('⚙️ صفحة الإعدادات ستكون متاحة قريباً');
+    else if (a === 'settings') switchTab('app-settings');
     else if (a === 'logout') { clearSession(); location.reload(); }
+  });
+
+  document.addEventListener('click', function(e){
+    var langBtn = e.target.closest('[data-set-lang]');
+    if (langBtn) {
+      setAppLanguage(langBtn.getAttribute('data-set-lang'));
+      return;
+    }
+    var fontBtn = e.target.closest('[data-set-font]');
+    if (fontBtn) {
+      setAppFont(fontBtn.getAttribute('data-set-font'));
+    }
   });
 
   document.querySelectorAll('[data-prefill-type]').forEach(function(card){
@@ -3141,6 +3492,10 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
 
   var loginBtn = document.getElementById('loginBtn');
   var emailInput = document.getElementById('loginEmail');
+  document.getElementById('forgotPassword').addEventListener('click', function() {
+    var origin = location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin : API_BASE_URL;
+    this.href = origin + '/reset-password?lang=' + getCurrentLanguage();
+  });
   var passInput = document.getElementById('loginPassword');
   var loginError = document.getElementById('loginError');
 
@@ -3324,7 +3679,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
 
   submitApptBtn.addEventListener('click', function(){
     if (currentBookingStep === 1) {
-      if (!selectedType) { showToast('⚠️ الرجاء اختيار الخدمة'); return; }
+      if (!selectedType) { showToast(UX('⚠️ الرجاء اختيار الخدمة', '⚠️ Please choose a service')); return; }
       setBookingStep(2);
       return;
     }
@@ -3334,8 +3689,8 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     }
     var dateVal = apptDateInput.value;
     var timeVal = apptTimeInput.value;
-    if (!dateVal) { showToast('⚠️ الرجاء اختيار التاريخ'); return; }
-    if (!timeVal) { showToast('⚠️ الرجاء اختيار الوقت'); return; }
+    if (!dateVal) { showToast(UX('⚠️ الرجاء اختيار التاريخ', '⚠️ Please choose a date')); return; }
+    if (!timeVal) { showToast(UX('⚠️ الرجاء اختيار الوقت', '⚠️ Please choose a time')); return; }
 
     submitApptBtn.disabled = true;
     submitApptBtn.textContent = T('booking.sending', 'جاري الإرسال...');
@@ -3375,7 +3730,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       return r.json();
     }).then(function(){
       closeApptModal();
-      showToast(isReschedule ? '📅 تم إرسال طلب إعادة الجدولة، سيتم التواصل معك قريباً.' : '✅ تم إرسال طلب الموعد بنجاح! سيتم التواصل لتأكيده.');
+      showToast(isReschedule ? UX('📅 تم إرسال طلب إعادة الجدولة، سيتم التواصل معك قريباً.', '📅 Your reschedule request was sent. We will contact you soon.') : UX('✅ تم إرسال طلب الموعد بنجاح! سيتم التواصل لتأكيده.', '✅ Your appointment request was sent successfully! We will contact you to confirm it.'));
       return loadPatientData({ access_token: PATIENT._token, user: { id: PATIENT._userId } });
     }).then(function(){
       renderPatient();
@@ -3384,7 +3739,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
         showToast(T('booking.slot_taken', '⚠️ هذا الوقت محجوز لدى الطبيب، الرجاء اختيار وقت آخر'));
         return;
       }
-      showToast('❌ فشل إرسال الطلب، حاول مرة أخرى');
+      showToast(UX('❌ فشل إرسال الطلب، حاول مرة أخرى', '❌ Failed to send the request. Please try again.'));
     }).finally(function(){
       submitApptBtn.disabled = false;
       submitApptBtn.textContent = T('booking.submit', 'إرسال الطلب');
@@ -3449,12 +3804,12 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       showLogin();
       // كان هناك دخول سابق لكن الجلسة اختفت فعلاً (بيانات التطبيق مُسحت)
       if (getCookie(SEEN_COOKIE) && loginError) {
-        loginError.textContent = 'انتهت جلستك السابقة، يرجى تسجيل الدخول من جديد.';
+        loginError.textContent = UX('انتهت جلستك السابقة، يرجى تسجيل الدخول من جديد.', 'Your previous session has expired. Please sign in again.');
         loginError.classList.add('show');
       }
       return;
     }
-    showRestoreUi('جارٍ استعادة جلستك...', false);
+    showRestoreUi(UX('جارٍ استعادة جلستك...', 'Restoring your session...'), false);
     ensureFreshToken(session).then(function(fresh) {
       return restoreWithRetry(fresh, 4);
     }).then(function() {
@@ -3465,13 +3820,13 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
         clearSession();
         showLogin();
         if (loginError) {
-          loginError.textContent = 'انتهت جلستك، يرجى تسجيل الدخول من جديد.';
+          loginError.textContent = UX('انتهت جلستك، يرجى تسجيل الدخول من جديد.', 'Your session has expired. Please sign in again.');
           loginError.classList.add('show');
         }
         return;
       }
       // خطأ شبكة/بيانات مؤقت → نُبقي الجلسة ونسمح بإعادة المحاولة
-      showRestoreUi('تعذّر الاتصال بالإنترنت. تأكدي من الشبكة ثم أعيدي المحاولة.', true);
+      showRestoreUi(UX('تعذّر الاتصال بالإنترنت. تأكدي من الشبكة ثم أعيدي المحاولة.', 'Could not connect to the internet. Check your connection and try again.'), true);
     });
   }
 
@@ -3481,6 +3836,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
     showLogin();
   });
 
+  applyAppPreferences();
   Promise.all([loadClinicSettings(), loadServices(), loadDoctors(), loadPartners()]).finally(autoLogin);
 
   // تجديد تلقائي للرمز قبل انتهاء صلاحيته للحفاظ على تسجيل الدخول

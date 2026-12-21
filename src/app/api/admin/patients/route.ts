@@ -1,6 +1,33 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getApiUser } from '@/lib/api-auth';
+import { createClient } from '@/lib/supabase/server';
+
+export async function PATCH(req: Request) {
+  const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+  try {
+    if (!req.headers.get('content-type')?.startsWith('application/json')) return fail('طلب غير صالح', 415);
+    const { data: { user } } = await createClient().auth.getUser();
+    if (!user) return fail('سجّل الدخول مجدداً', 401);
+    if (user.app_metadata?.role !== 'admin') return fail('هذه العملية تتطلب صلاحية مدير مؤكدة', 403);
+    const { patientId, password } = await req.json();
+    if (typeof patientId !== 'string' || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(patientId) ||
+        typeof password !== 'string' || password.length < 8 || password.length > 128) return fail('تحقق من المريض وكلمة المرور (٨ إلى ١٢٨ حرفاً)', 400);
+    const db = createAdminClient();
+    const { data: patient, error } = await db.from('patients').select('user_id').eq('id', patientId).maybeSingle<{ user_id: string | null }>();
+    if (error) return fail('تعذر التحقق من حساب المريض', 500);
+    if (!patient?.user_id) return fail('لا يوجد حساب دخول مرتبط بهذا المريض', 404);
+    const { data: target, error: lookupError } = await db.auth.admin.getUserById(patient.user_id);
+    if (lookupError || !target.user) return fail('تعذر العثور على حساب الدخول', 404);
+    if (target.user.id === user.id || (target.user.app_metadata?.role ?? 'patient') !== 'patient' ||
+        (target.user.user_metadata?.role ?? 'patient') !== 'patient') return fail('يمكن تغيير حسابات المرضى فقط', 403);
+    const { error: updateError } = await db.auth.admin.updateUserById(target.user.id, { password });
+    if (updateError) return fail('لم تُحفظ كلمة المرور. تحقق من قوة الكلمة وحاول مجدداً.', 400);
+    return new Response(null, { status: 204 });
+  } catch {
+    return fail('تعذر تغيير كلمة المرور. حاول مجدداً.', 500);
+  }
+}
 
 export async function POST(req: Request) {
   try {

@@ -309,6 +309,7 @@ export default function PatientDetailPage() {
         )}
         {tab === 'loyalty' && <LoyaltyTab patientId={patient.id} />}
         {tab === 'edit' && (
+          <>
           <EditPatientTab
             patient={patient}
             onSaved={() => {
@@ -317,6 +318,9 @@ export default function PatientDetailPage() {
               setTab('overview');
             }}
           />
+          {patient.user_id ? <PatientPasswordForm key={patient.id} patientId={patient.id} name={patient.full_name} /> :
+            <p className="card mt-4">لا يوجد حساب دخول مرتبط بهذا المريض لتغيير كلمة مروره.</p>}
+          </>
         )}
       </div>
 
@@ -1066,6 +1070,31 @@ function LoyaltyTab({ patientId }: { patientId: string }) {
       </div>
     </div>
   );
+}
+
+function PatientPasswordForm({ patientId, name }: { patientId: string; name: string }) {
+  const [busy, setBusy] = useState(false);
+  return <form className="card mt-4 space-y-3" onSubmit={async e => {
+    e.preventDefault();
+    if (busy) return;
+    const form = e.currentTarget;
+    const fields = new FormData(form);
+    const password = fields.get('password');
+    if (password !== fields.get('confirm')) { toast.error('كلمتا المرور غير متطابقتين'); return; }
+    setBusy(true);
+    try {
+      const result = await fetch('/api/admin/patients', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ patientId, password }) });
+      if (!result.ok) { toast.error((await result.json()).error || 'تعذر تغيير كلمة المرور'); return; }
+      form.reset(); toast.success('تم تعيين كلمة المرور الجديدة للمريض');
+    } catch { toast.error('تعذر الاتصال بالخادم. تحقق من اتصال الإنترنت.'); }
+    finally { setBusy(false); }
+  }}>
+    <h2 className="text-lg font-bold">كلمة مرور حساب {name}</h2>
+    <p className="text-sm">لا يمكن عرض الكلمة الحالية. حفظ كلمة جديدة يستبدلها فوراً.</p>
+    <label className="block">كلمة المرور الجديدة (٨ أحرف على الأقل)<input className="input" type="password" name="password" autoComplete="new-password" minLength={8} maxLength={128} required /></label>
+    <label className="block">تأكيد كلمة المرور<input className="input" type="password" name="confirm" autoComplete="new-password" required /></label>
+    <button className="btn-primary" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'تعيين كلمة المرور الجديدة'}</button>
+  </form>;
 }
 
 function EditPatientTab({

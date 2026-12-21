@@ -179,6 +179,7 @@ function LoginForm() {
               )}
             </button>
           </form>
+          {mode === 'patient' && <Link className="mt-3 block underline" href="/reset-password">نسيت كلمة المرور؟</Link>}
 
           <div className="mt-6 pt-6 border-t border-gray-100">
             <p className="text-xs text-gray-500 text-center">

@@ -37,7 +37,7 @@ for (const [folder] of Object.entries(sizeMap)) {
   // نسخ ic_launcher_round.png
   copyFile(SRC_512, path.join(folderPath, 'ic_launcher_round.png'));
   // نسخ ic_launcher_foreground.png (للـ Adaptive Icons)
-  copyFile(SRC_512, path.join(folderPath, 'ic_launcher_foreground.png'));
+  copyFile(path.join(__dirname, 'android-foreground.png'), path.join(folderPath, 'ic_launcher_foreground.png'));
 }
 
 // نسخ أيقونة splash screen لكل مجلدات drawable
