@@ -220,14 +220,19 @@ export default function AdminTextsPage() {
                           )}
                         </div>
                       </div>
-                      <input
+                      {field.options ? (
+                        <select className="input" aria-label={field.label} value={current || field.default}
+                          onChange={(e) => setText(field.key, e.target.value)}>
+                          {field.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                        </select>
+                      ) : <input
                         className="input"
                         value={current}
                         placeholder={field.default}
                         onChange={(e) => setText(field.key, e.target.value)}
-                      />
+                      />}
                       <p className="text-xs text-gray-400 dark:text-gray-500 mt-1.5">
-                        الافتراضي: {field.default}
+                        الافتراضي: {field.options?.find(option => option.value === field.default)?.label || field.default}
                       </p>
                     </div>
                   );

@@ -8,6 +8,7 @@ export interface UiTextField {
   key: string;
   label: string;
   default: string;
+  options?: { value: string; label: string }[];
 }
 
 export interface UiTextGroup {
@@ -16,6 +17,11 @@ export interface UiTextGroup {
   description?: string;
   fields: UiTextField[];
 }
+
+const serviceCategories = [
+  { value: 'dental', label: 'طب الأسنان' },
+  { value: 'beauty', label: 'التجميل' },
+];
 
 export const UI_TEXT_GROUPS: UiTextGroup[] = [
   {
@@ -81,10 +87,13 @@ export const UI_TEXT_GROUPS: UiTextGroup[] = [
       { key: 'home.featured.subtitle', label: 'وصف القسم', default: 'الأكثر طلباً داخل المركز' },
       { key: 'home.featured.item1_title', label: 'البطاقة الأولى — العنوان', default: 'تبييض الأسنان' },
       { key: 'home.featured.item1_desc', label: 'البطاقة الأولى — الوصف', default: 'ابتسامة أنصع ولمعان طبيعي.' },
+      { key: 'home.featured.item1_category', label: 'البطاقة الأولى — تصنيف الخدمات عند الضغط', default: 'dental', options: serviceCategories },
       { key: 'home.featured.item2_title', label: 'البطاقة الثانية — العنوان', default: 'عناية بالبشرة' },
       { key: 'home.featured.item2_desc', label: 'البطاقة الثانية — الوصف', default: 'حلول تجميلية ناعمة ومشرقة.' },
+      { key: 'home.featured.item2_category', label: 'البطاقة الثانية — تصنيف الخدمات عند الضغط', default: 'beauty', options: serviceCategories },
       { key: 'home.featured.item3_title', label: 'البطاقة الثالثة — العنوان', default: 'فيلر وبوتكس' },
       { key: 'home.featured.item3_desc', label: 'البطاقة الثالثة — الوصف', default: 'مظهر متوازن بلمسات خفيفة.' },
+      { key: 'home.featured.item3_category', label: 'البطاقة الثالثة — تصنيف الخدمات عند الضغط', default: 'beauty', options: serviceCategories },
     ],
   },
   {

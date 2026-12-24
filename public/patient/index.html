@@ -152,6 +152,7 @@ linear-gradient(145deg,rgba(255,255,255,.95),rgba(242,230,215,.95));border-radiu
 .home-featured-grid .feature-card{flex:0 0 100%;display:flex;align-items:center;gap:12px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow-soft);border:1px solid rgba(255,255,255,.95);padding:10px}
 .home-featured-grid .feature-card .media{width:92px;height:70px;flex:0 0 92px;border-radius:16px;background-size:cover;background-position:center;position:relative;overflow:hidden}
 .home-featured-grid .feature-card .body{padding:0;flex:1;min-width:0}
+.home-featured-grid button.feature-card{text-align:start;color:inherit;font:inherit;cursor:pointer}
 .home-featured-grid .feature-card h4{font-size:14px;font-weight:900;line-height:1.45}
 .home-featured-grid .feature-card p{font-size:11.5px;color:var(--text-2);margin-top:4px}
 .home-featured-grid .feature-arrow{width:28px;height:28px;border-radius:10px;background:#f4eadf;color:var(--brand-2);display:flex;align-items:center;justify-content:center;flex:0 0 28px}
@@ -663,30 +664,30 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
       <div><span data-noof-text="home.featured.title">خدماتنا المميزة</span><small data-noof-text="home.featured.subtitle">الأكثر طلباً داخل المركز</small></div>
     </div>
     <div class="feature-strip home-featured-grid">
-      <div class="feature-card">
+      <button type="button" class="feature-card" data-featured-item="1">
         <div class="media" id="homeFeatureWhiteningMedia" style="background:linear-gradient(145deg,#d8c4af,#a37c58)"></div>
         <div class="body">
           <h4 data-noof-text="home.featured.item1_title">تبييض الأسنان</h4>
           <p data-noof-text="home.featured.item1_desc">ابتسامة أنصع ولمعان طبيعي.</p>
         </div>
         <div class="feature-arrow">‹</div>
-      </div>
-      <div class="feature-card">
+      </button>
+      <button type="button" class="feature-card" data-featured-item="2">
         <div class="media" id="homeFeatureSkincareMedia" style="background:linear-gradient(145deg,#eadaca,#bb9473)"></div>
         <div class="body">
           <h4 data-noof-text="home.featured.item2_title">عناية بالبشرة</h4>
           <p data-noof-text="home.featured.item2_desc">حلول تجميلية ناعمة ومشرقة.</p>
         </div>
         <div class="feature-arrow">‹</div>
-      </div>
-      <div class="feature-card">
+      </button>
+      <button type="button" class="feature-card" data-featured-item="3">
         <div class="media" id="homeFeatureImplantsMedia" style="background:linear-gradient(145deg,#e2d1bf,#9b724e)"></div>
         <div class="body">
           <h4 data-noof-text="home.featured.item3_title">فيلر وبوتكس</h4>
           <p data-noof-text="home.featured.item3_desc">مظهر متوازن بلمسات خفيفة.</p>
         </div>
         <div class="feature-arrow">‹</div>
-      </div>
+      </button>
     </div>
 
     <div class="doctors-section" id="doctorsSection">
@@ -993,6 +994,13 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
   </section>
 
   <!-- ================== تفاصيل الخدمة ================== -->
+  <section class="page" data-page="related-services">
+    <div class="service-details-head">
+      <button class="btn ghost back-btn" type="button" data-nav="home" aria-label="رجوع / Back">‹</button>
+      <h2 id="relatedServicesTitle"></h2>
+    </div>
+    <div class="service-list-card" id="relatedServicesList"></div>
+  </section>
   <section class="page" data-page="service-details">
     <div class="service-details-head">
       <button class="btn ghost back-btn" type="button" data-nav="treatment">‹</button>
@@ -2123,7 +2131,11 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
   function renderServicesList() {
     var container = document.getElementById('servicesListCard');
     if (!container || !SERVICES.length) return;
-    var list = SERVICES.slice().sort(function(a, b) {
+    renderServiceRows(container, SERVICES);
+  }
+
+  function renderServiceRows(container, services) {
+    var list = services.slice().sort(function(a, b) {
       var ca = SERVICE_CATEGORY_ORDER[a.category];
       var cb = SERVICE_CATEGORY_ORDER[b.category];
       if (ca === undefined) ca = 0;
@@ -2145,7 +2157,7 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
         '<div class="service-item-thumb" style="' + thumbStyle + '"></div>' +
       '</div>';
     });
-    container.innerHTML = html;
+    container.innerHTML = html || escapeHtml(UX('لا توجد خدمات مفعّلة في هذا التصنيف حالياً.', 'No services are available in this category yet.'));
   }
 
   function openServiceDetails(id) {
@@ -3344,15 +3356,27 @@ linear-gradient(180deg,rgba(255,248,240,.08),rgba(67,44,28,.18));pointer-events:
   };
   tabs.forEach(function(t){ t.addEventListener('click', function(){ switchTab(t.dataset.tab); }); });
 
-  var servicesListCard = document.getElementById('servicesListCard');
-  if (servicesListCard) {
+  document.querySelectorAll('[data-featured-item]').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var slot = card.dataset.featuredItem;
+      var category = getUiTexts()['home.featured.item' + slot + '_category'];
+      if (category !== 'beauty' && category !== 'dental') category = slot === '1' ? 'dental' : 'beauty';
+      document.getElementById('relatedServicesTitle').textContent = category === 'dental'
+        ? T('booking.category.dental', 'طب الأسنان') : T('booking.category.beauty', 'التجميل');
+      renderServiceRows(document.getElementById('relatedServicesList'), SERVICES.filter(function(s) { return s.category === category; }));
+      switchTab('related-services');
+    });
+  });
+  document.querySelectorAll('#servicesListCard, #relatedServicesList').forEach(function(servicesListCard) {
     servicesListCard.addEventListener('click', function(e) {
       var item = e.target.closest('.service-item');
       if (item && item.dataset.serviceId) {
+        document.querySelector('[data-page="service-details"] .back-btn').dataset.nav =
+          servicesListCard.id === 'relatedServicesList' ? 'related-services' : 'treatment';
         openServiceDetails(item.dataset.serviceId);
       }
     });
-  }
+  });
 
   var apptFilterWrap = document.getElementById('appointmentsFilter');
   if (apptFilterWrap) {
